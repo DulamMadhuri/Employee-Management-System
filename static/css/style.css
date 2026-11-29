@@ -1,0 +1,268 @@
+
+/* =================================
+   PURPLE + BLUE EMPLOYEE DASHBOARD
+================================= */
+
+:root {
+    --purple: #6d28d9;
+    --blue: #2563eb;
+    --dark: #1e1b4b;
+    --light-bg: #f5f3ff;
+    --text: #272343;
+    --muted: #77758c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--light-bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Navbar */
+.main-navbar {
+    background: linear-gradient(110deg, var(--purple), var(--blue));
+    padding: 16px 0;
+    box-shadow: 0 5px 20px rgba(65, 45, 150, 0.18);
+}
+
+.brand {
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: .3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    background: rgba(255,255,255,.2);
+    color: white;
+}
+
+/* Main page */
+.page-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 18px;
+}
+
+.page-title {
+    color: var(--dark);
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--muted);
+}
+
+/* Dashboard Hero */
+.hero-card {
+    background: linear-gradient(120deg, #6d28d9, #2563eb);
+    color: white;
+    padding: 42px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(75, 50, 170, .2);
+}
+
+.hero-card h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+}
+
+.hero-card p {
+    color: #eeeaff;
+    font-size: 16px;
+}
+
+/* Cards */
+.custom-card {
+    background: white;
+    border: 1px solid #eeeaff;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(50, 35, 120, .06);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(50, 35, 120, .12);
+}
+
+.stat-number {
+    color: var(--purple);
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn-gradient {
+    display: inline-block;
+    background: linear-gradient(100deg, var(--purple), var(--blue));
+    color: white;
+    border: none;
+    padding: 11px 21px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-gradient:hover {
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(80, 55, 190, .25);
+}
+
+.btn-outline-purple {
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    background: white;
+    padding: 10px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-outline-purple:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-danger {
+    border-radius: 9px;
+}
+
+/* Employee Table */
+.table-card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 5px 20px rgba(50, 35, 120, .06);
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.employee-table thead {
+    background: linear-gradient(100deg, #6d28d9, #2563eb);
+    color: white;
+}
+
+.employee-table th {
+    padding: 15px 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.employee-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eeeaf8;
+    vertical-align: middle;
+}
+
+.employee-table tbody tr:hover {
+    background: #f7f5ff;
+}
+
+/* Search */
+.search-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ded8f5;
+    border-radius: 10px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, .1);
+}
+
+/* Forms */
+.form-label {
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-control,
+select,
+textarea {
+    border: 1px solid #ded8f5 !important;
+    border-radius: 10px !important;
+    padding: 11px 13px !important;
+}
+
+.form-control:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--purple) !important;
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, .1) !important;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px;
+    margin-top: 35px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .main-navbar .container {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        padding: 7px 9px;
+        font-size: 14px;
+    }
+
+    .hero-card {
+        padding: 25px;
+    }
+
+    .page-container {
+        margin-top: 20px;
+    }
+}

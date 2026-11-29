@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Employee | StaffDesk{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="custom-card">
+
+            <h2 class="page-title mb-2">
+                Add New Employee ✨
+            </h2>
+
+            <p class="subtitle mb-4">
+                Enter employee information below.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ field.errors|striptags }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="mt-4">
+
+                    <button type="submit" class="btn-gradient">
+                        Save Employee
+                    </button>
+
+                    <a href="{% url 'employee_list' %}"
+                       class="btn btn-light ms-2">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

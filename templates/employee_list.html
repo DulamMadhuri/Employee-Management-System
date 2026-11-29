@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}Employees | StaffDesk{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+    <div>
+        <h2 class="page-title">Employee Directory 👥</h2>
+        <p class="subtitle">View and manage all employee details.</p>
+    </div>
+
+    <a href="{% url 'add_employee' %}" class="btn-gradient">
+        + Add Employee
+    </a>
+
+</div>
+
+<div class="table-card">
+
+    <!-- Search Bar -->
+    <form method="get" class="row g-2 mb-4">
+
+        <div class="col-md-9">
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                class="search-input"
+                placeholder="Search by name, email or department..."
+            >
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn-gradient w-100">
+                Search
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Employee Table -->
+    <div class="table-responsive">
+
+        <table class="employee-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Joining Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for emp in employees %}
+
+                <tr>
+
+                    <td class="fw-bold">
+                        {{ emp.name }}
+                    </td>
+
+                    <td>{{ emp.email }}</td>
+
+                    <td>{{ emp.phone }}</td>
+
+                    <td>
+                        <span class="badge text-bg-primary">
+                            {{ emp.department }}
+                        </span>
+                    </td>
+
+                    <td>₹{{ emp.salary }}</td>
+
+                    <td>{{ emp.joining_date }}</td>
+
+                    <td class="text-nowrap">
+
+                        <a href="{% url 'edit_employee' emp.id %}"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_employee' emp.id %}"
+                           class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="text-center py-5 text-muted">
+                        No employees found. Add your first employee!
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

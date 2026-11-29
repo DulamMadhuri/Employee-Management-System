@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | StaffDesk{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="hero-card mb-4">
+
+    <p class="text-uppercase fw-bold">
+        Employee Management System
+    </p>
+
+    <h1>Welcome to StaffDesk! 👋</h1>
+
+    <p>
+        Manage your employees, organize your team
+        and keep all employee information in one place.
+    </p>
+
+    <div class="mt-4">
+        <a href="{% url 'add_employee' %}"
+           class="btn btn-light fw-bold px-4 py-2">
+            + Add New Employee
+        </a>
+
+        <a href="{% url 'employee_list' %}"
+           class="btn btn-outline-light px-4 py-2 ms-2">
+            View Employees
+        </a>
+    </div>
+
+</div>
+
+<!-- Statistics -->
+<div class="row g-4">
+
+    <div class="col-md-6">
+        <div class="custom-card">
+            <p class="stat-label">Total Employees</p>
+
+            <h2 class="stat-number">
+                {{ employee_count }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Employees registered in the system
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="custom-card">
+            <p class="stat-label">Quick Action</p>
+
+            <h4 class="fw-bold mt-3">
+                Add Employee
+            </h4>
+
+            <p class="text-muted">
+                Register a new employee in your organization.
+            </p>
+
+            <a href="{% url 'add_employee' %}"
+               class="btn-gradient">
+                Get Started →
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
